@@ -111,7 +111,7 @@ const initialData = {
     },
   ],
   settings: {
-    brandName: "Northstar",
+    brandName: "Digital Hub Sol",
     primaryColor: "#5146e5",
     logoUrl: "",
     businessAddress: "",
@@ -158,6 +158,9 @@ async function readStore() {
   data.settings = {
     ...initialData.settings,
     ...data.settings,
+    brandName: data.settings?.brandName === "Northstar"
+      ? "Digital Hub Sol"
+      : data.settings?.brandName || initialData.settings.brandName,
     businessAddress: data.settings?.businessAddress || "",
     businessCountry: data.settings?.businessCountry || "",
   };

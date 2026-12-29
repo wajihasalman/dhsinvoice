@@ -161,7 +161,7 @@ function generateInvoicePdf(invoice, settings) {
   document.rect(0, 0, 210, 55, "F");
   document.setTextColor(255, 255, 255);
   document.setFontSize(20);
-  document.text(settings.brandName || "Northstar", 18, 22);
+  document.text(settings.brandName || "Digital Hub Sol", 18, 22);
   document.setFontSize(11);
   const businessAddress = [
     invoice.businessAddress,
@@ -224,7 +224,7 @@ async function sendAutomatedInvoiceEmail(invoice, settings, reminderType = null)
       secure: process.env.SMTP_SECURE === "true",
       auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
     });
-    const brandName = settings.brandName || "Northstar";
+    const brandName = settings.brandName || "Digital Hub Sol";
     const total = formatCurrency(invoice.totalAmount, invoice.currency);
     const reminder = reminderType !== null;
     const subject = reminderType === "before_due"

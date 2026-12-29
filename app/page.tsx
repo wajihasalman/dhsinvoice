@@ -95,6 +95,216 @@ const currencies = [
   { code: "BHD", name: "Bahraini Dinar", symbol: "BHD" },
 ];
 
+const countryOptions = [
+  "Afghanistan",
+  "Albania",
+  "Algeria",
+  "Andorra",
+  "Angola",
+  "Antigua and Barbuda",
+  "Argentina",
+  "Armenia",
+  "Australia",
+  "Austria",
+  "Azerbaijan",
+  "Bahamas",
+  "Bahrain",
+  "Bangladesh",
+  "Barbados",
+  "Belarus",
+  "Belgium",
+  "Belize",
+  "Benin",
+  "Bhutan",
+  "Bolivia",
+  "Bosnia and Herzegovina",
+  "Botswana",
+  "Brazil",
+  "Brunei",
+  "Bulgaria",
+  "Burkina Faso",
+  "Burundi",
+  "Cabo Verde",
+  "Cambodia",
+  "Cameroon",
+  "Canada",
+  "Central African Republic",
+  "Chad",
+  "Chile",
+  "China",
+  "Colombia",
+  "Comoros",
+  "Congo",
+  "Costa Rica",
+  "Cote d'Ivoire",
+  "Croatia",
+  "Cuba",
+  "Cyprus",
+  "Czechia",
+  "Democratic Republic of the Congo",
+  "Denmark",
+  "Djibouti",
+  "Dominica",
+  "Dominican Republic",
+  "Ecuador",
+  "Egypt",
+  "El Salvador",
+  "Equatorial Guinea",
+  "Eritrea",
+  "Estonia",
+  "Eswatini",
+  "Ethiopia",
+  "Fiji",
+  "Finland",
+  "France",
+  "Gabon",
+  "Gambia",
+  "Georgia",
+  "Germany",
+  "Ghana",
+  "Greece",
+  "Grenada",
+  "Guatemala",
+  "Guinea",
+  "Guinea-Bissau",
+  "Guyana",
+  "Haiti",
+  "Honduras",
+  "Hungary",
+  "Iceland",
+  "India",
+  "Indonesia",
+  "Iran",
+  "Iraq",
+  "Ireland",
+  "Israel",
+  "Italy",
+  "Jamaica",
+  "Japan",
+  "Jordan",
+  "Kazakhstan",
+  "Kenya",
+  "Kiribati",
+  "Kuwait",
+  "Kyrgyzstan",
+  "Laos",
+  "Latvia",
+  "Lebanon",
+  "Lesotho",
+  "Liberia",
+  "Libya",
+  "Liechtenstein",
+  "Lithuania",
+  "Luxembourg",
+  "Madagascar",
+  "Malawi",
+  "Malaysia",
+  "Maldives",
+  "Mali",
+  "Malta",
+  "Marshall Islands",
+  "Mauritania",
+  "Mauritius",
+  "Mexico",
+  "Micronesia",
+  "Moldova",
+  "Monaco",
+  "Mongolia",
+  "Montenegro",
+  "Morocco",
+  "Mozambique",
+  "Myanmar",
+  "Namibia",
+  "Nauru",
+  "Nepal",
+  "Netherlands",
+  "New Zealand",
+  "Nicaragua",
+  "Niger",
+  "Nigeria",
+  "North Korea",
+  "North Macedonia",
+  "Norway",
+  "Oman",
+  "Pakistan",
+  "Palau",
+  "Palestine",
+  "Panama",
+  "Papua New Guinea",
+  "Paraguay",
+  "Peru",
+  "Philippines",
+  "Poland",
+  "Portugal",
+  "Qatar",
+  "Romania",
+  "Russia",
+  "Rwanda",
+  "Saint Kitts and Nevis",
+  "Saint Lucia",
+  "Saint Vincent and the Grenadines",
+  "Samoa",
+  "San Marino",
+  "Sao Tome and Principe",
+  "Saudi Arabia",
+  "Senegal",
+  "Serbia",
+  "Seychelles",
+  "Sierra Leone",
+  "Singapore",
+  "Slovakia",
+  "Slovenia",
+  "Solomon Islands",
+  "Somalia",
+  "South Africa",
+  "South Korea",
+  "South Sudan",
+  "Spain",
+  "Sri Lanka",
+  "Sudan",
+  "Suriname",
+  "Sweden",
+  "Switzerland",
+  "Syria",
+  "Tajikistan",
+  "Tanzania",
+  "Thailand",
+  "Timor-Leste",
+  "Togo",
+  "Tonga",
+  "Trinidad and Tobago",
+  "Tunisia",
+  "Turkey",
+  "Turkmenistan",
+  "Tuvalu",
+  "Uganda",
+  "Ukraine",
+  "United Arab Emirates",
+  "United Kingdom",
+  "United States",
+  "Uruguay",
+  "Uzbekistan",
+  "Vanuatu",
+  "Vatican City",
+  "Venezuela",
+  "Vietnam",
+  "Yemen",
+  "Zambia",
+  "Zimbabwe",
+];
+
+function CountrySelect({ name, value }: { name: string; value: string }) {
+  const hasSavedCustomValue = value !== "" && !countryOptions.includes(value);
+
+  return (
+    <select name={name} defaultValue={value}>
+      <option value="">Select a country</option>
+      {hasSavedCustomValue && <option value={value}>{value}</option>}
+      {countryOptions.map((country) => <option key={country} value={country}>{country}</option>)}
+    </select>
+  );
+}
+
 const navigation: { name: PageId; icon: typeof LayoutDashboard }[] = [
   { name: "Overview", icon: LayoutDashboard },
   { name: "Customers", icon: UsersRound },
@@ -102,7 +312,7 @@ const navigation: { name: PageId; icon: typeof LayoutDashboard }[] = [
 ];
 
 const initialBranding: Branding = {
-  brandName: "Northstar",
+  brandName: "Digital Hub Sol",
   primaryColor: "#5146e5",
   logoUrl: "",
   businessAddress: "",
@@ -406,7 +616,7 @@ function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => vo
     doc.rect(0, 0, 210, 55, "F");
     doc.setTextColor(255, 255, 255);
     doc.setFontSize(20);
-    doc.text(branding.brandName || "Northstar", 18, 22);
+    doc.text(branding.brandName || "Digital Hub Sol", 18, 22);
     const businessAddress = [invoice.businessAddress, invoice.businessCountry].filter(Boolean).join(", ");
     if (businessAddress) {
       doc.setFontSize(8);
@@ -460,7 +670,7 @@ function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => vo
           {branding.logoUrl
             ? <img className="brand-image" src={branding.logoUrl} alt="" />
             : <span className="brand-mark"><Sparkles size={18} strokeWidth={2.2} /></span>}
-          <span className="brand-name">{branding.brandName || "Northstar"}<small>CLIENT WORKSPACE</small></span>
+          <span className="brand-name">{branding.brandName || "Digital Hub Sol"}<small>CLIENT WORKSPACE</small></span>
         </button>
         <div className="workspace-label">WORKSPACE</div>
         <nav className="main-nav" aria-label="Main navigation">
@@ -681,7 +891,7 @@ function SettingsPage({ branding, busy, automationConfigured, onSave }: {
         <div className="form-stack settings-fields">
           <label>Business name<input name="brandName" required maxLength={60} defaultValue={branding.brandName} placeholder="Your business name" /></label>
           <label>Business address <span className="optional">(optional; printed on invoices)</span><textarea name="businessAddress" maxLength={160} rows={2} defaultValue={branding.businessAddress} placeholder="Street address, city, postal code" /></label>
-          <label>Business country <span className="optional">(optional)</span><input name="businessCountry" maxLength={80} defaultValue={branding.businessCountry} placeholder="e.g. United Arab Emirates" /></label>
+          <label>Business country <span className="optional">(optional)</span><CountrySelect name="businessCountry" value={branding.businessCountry} /></label>
           <label>Logo URL <span className="optional">(optional, publicly accessible image)</span><input name="logoUrl" type="url" defaultValue={branding.logoUrl} placeholder="https://example.com/logo.png" /></label>
           <label>Invoice footer<textarea name="invoiceFooter" rows={3} maxLength={300} defaultValue={branding.invoiceFooter} placeholder="A little note at the bottom of your invoices" /></label>
           <div className="form-row settings-last-row"><label>Brand color<div className="color-input-wrap"><input name="primaryColor" type="color" defaultValue={branding.primaryColor} /><span>{branding.primaryColor}</span></div></label>
@@ -713,7 +923,7 @@ function CustomerForm({ customer, busy, onSubmit, onClose }: {
     <label>Email address<input name="email" type="email" required maxLength={254} defaultValue={customer?.email ?? ""} placeholder="alex@company.com" /></label>
     <label>Phone <span className="optional">(optional)</span><input name="phone" maxLength={40} defaultValue={customer?.phone ?? ""} placeholder="+1 (555) 000-0000" /></label>
     <label>Address <span className="optional">(optional)</span><textarea name="address" maxLength={500} rows={2} defaultValue={customer?.address ?? ""} placeholder="Street address, city, postal code" /></label>
-    <label>Country <span className="optional">(optional)</span><input name="country" maxLength={100} defaultValue={customer?.country ?? ""} placeholder="e.g. United Kingdom" /></label>
+    <label>Country <span className="optional">(optional)</span><CountrySelect name="country" value={customer?.country ?? ""} /></label>
     <div className="vat-preference">
       <label className="checkbox-label"><input type="checkbox" name="vatEnabled" value="true" checked={vatEnabled} onChange={(event) => setVatEnabled(event.target.checked)} /><span>Apply VAT to this customer’s new invoices</span></label>
       {vatEnabled && <label className="vat-rate-field">Default VAT rate<input name="vatRate" type="number" min="0" max="100" step="0.01" required value={vatRate} onChange={(event) => setVatRate(Number(event.target.value))} /></label>}
@@ -797,8 +1007,8 @@ function AuthScreen({ initialError, onAuthenticated }: { initialError: string; o
 
   return <main className="auth-page">
     <section className="auth-card">
-      <div className="auth-brand"><span className="brand-mark"><Sparkles size={19} /></span><span>Northstar<small>YOUR CLIENT WORKSPACE</small></span></div>
-      <div className="auth-heading"><span className="auth-icon"><LockKeyhole size={18} /></span><div className="eyebrow">{registering ? "FIRST-TIME SETUP" : "WELCOME BACK"}</div><h1>{registering ? "Create your workspace" : "Sign in to Northstar"}</h1><p>{registering ? "Set up the owner account to get started." : "Your clients and projects are right where you left them."}</p></div>
+      <div className="auth-brand"><span className="brand-mark"><Sparkles size={19} /></span><span>Digital Hub Sol<small>YOUR CLIENT WORKSPACE</small></span></div>
+      <div className="auth-heading"><span className="auth-icon"><LockKeyhole size={18} /></span><div className="eyebrow">{registering ? "FIRST-TIME SETUP" : "WELCOME BACK"}</div><h1>{registering ? "Create your workspace" : "Sign in to Digital Hub Sol"}</h1><p>{registering ? "Set up the owner account to get started." : "Your clients and projects are right where you left them."}</p></div>
       {error && <div className="auth-error" role="alert">{error}</div>}
       <form className="form-stack auth-form" onSubmit={submit}>
         {registering && <label>Your name<input name="name" required maxLength={80} autoComplete="name" placeholder="Jamie Davis" /></label>}
@@ -807,7 +1017,7 @@ function AuthScreen({ initialError, onAuthenticated }: { initialError: string; o
         {registering && <label>Workspace setup code <span className="optional">(if configured by your administrator)</span><input name="signupToken" type="password" autoComplete="off" placeholder="Enter setup code" /></label>}
         <button className="button-primary auth-submit" disabled={busy}>{busy ? "One moment…" : registering ? "Create owner account" : "Sign in"}<ArrowUpRight size={15} /></button>
       </form>
-      <div className="auth-toggle">{registering ? "Already set up?" : "Setting up Northstar for the first time?"}<button onClick={() => { setRegistering(!registering); setError(""); }}>{registering ? "Sign in" : "Create owner account"}</button></div>
+      <div className="auth-toggle">{registering ? "Already set up?" : "Setting up Digital Hub Sol for the first time?"}<button onClick={() => { setRegistering(!registering); setError(""); }}>{registering ? "Sign in" : "Create owner account"}</button></div>
       <div className="auth-footer"><LockKeyhole size={13} /> Your workspace is private to its owner.</div>
     </section>
     <div className="auth-aside"><div className="auth-aside-orb orb-one" /><div className="auth-aside-orb orb-two" /><div className="auth-aside-content"><Sparkles size={22} /><h2>Make room for<br />the good work.</h2><p>Your people, projects, and payments — all moving in the same direction.</p><div className="auth-testimonial"><div className="testimonial-avatars"><span>OC</span><span>MW</span><span>PP</span></div><div>Made for people who care<br /><strong>about their work.</strong></div></div></div></div>

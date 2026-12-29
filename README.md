@@ -1,4 +1,4 @@
-# Northstar CRM
+# Digital Hub Sol CRM
 
 A full-stack CRM starter with a Next.js client workspace and a Node.js/Express API. It includes customer management, invoice tracking, multi-currency amounts, branded PDF downloads, automated invoice email, reminders, and editable workspace branding.
 
