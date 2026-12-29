@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Northstar CRM — Client workspace",
+  title: "Digital Hub Sol CRM",
   description: "A thoughtful workspace for customers, invoices, and client communication.",
 };
 
